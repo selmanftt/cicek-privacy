@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Lunaria LP stats</title>
+<style>body{font-family:system-ui;background:#fbe8f0;color:#3b2140;padding:30px;max-width:520px;margin:auto}.c{background:#fff;border-radius:18px;padding:20px;margin:12px 0;display:flex;justify-content:space-between;font-size:20px}.c b{font-size:30px;color:#c2477a}</style></head>
+<body><h1>Lunaria sayfa istatistikleri</h1><div id="o">Yükleniyor…</div>
+<script>
+var G='https://abacus.jasoncameron.dev/get/lunaria-lp-sft/';
+var K=[['view','Sayfa görüntüleme'],['click','App Store butonu tıklama'],['click_top','  · üst buton'],['click_bottom','  · alt buton']];
+Promise.all(K.map(k=>fetch(G+k[0]).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0).catch(()=>0))).then(v=>{
+var r=v[0]?(100*v[1]/v[0]).toFixed(1)+'%':'-';
+document.getElementById('o').innerHTML=K.map((k,i)=>'<div class="c"><span>'+k[1]+'</span><b>'+v[i]+'</b></div>').join('')+'<div class="c"><span>Tıklama oranı</span><b>'+r+'</b></div>';});
+</script></body></html>
